@@ -1,0 +1,32 @@
+{
+  "name": "create-nextjs-app",
+  "version": "1.0.0",
+  "template": {
+    "repo": "jabirdev/nextjs-better-auth",
+    "url": "https://github.com/jabirdev/nextjs-better-auth.git"
+  },
+  "supabase": {
+    "region": "aws-1-ap-southeast-1",
+    "project_ref": "mcfbrfevkbfgnuotgfsw",
+    "pooler_port": 6543,
+    "direct_port": 5432
+  },
+  "prompts": {
+    "app_name": {
+      "question": "请输入应用名称",
+      "placeholder": "article-to-image"
+    },
+    "db_password": {
+      "question": "请输入 Supabase 数据库密码",
+      "placeholder": "your-database-password"
+    },
+    "auth_secret": {
+      "question": "请输入 Better Auth 密钥 (留空自动生成)",
+      "placeholder": "可选，留空自动生成"
+    },
+    "github_username": {
+      "question": "请输入 GitHub 用户名 (用于推送代码)",
+      "placeholder": "your-github-username"
+    }
+  }
+}

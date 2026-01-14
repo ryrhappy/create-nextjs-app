@@ -79,6 +79,62 @@ curl -o ~/.claude/skills/create-nextjs-app/SKILL.md \
 使用模板创建新项目
 ```
 
+### 🔑 如何获取 Supabase 数据库链接
+
+在使用此技能创建项目之前，你需要先获取 Supabase 数据库连接信息。请按照以下步骤操作：
+
+#### 步骤 1：登录 Supabase 并创建项目
+
+1. 访问 [Supabase 官网](https://supabase.com) 并登录
+2. 点击 "New Project" 创建新项目
+
+![Supabase 创建项目](https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/68ca25c8-d984-4fbc-bbeb-0db89c5ebd5a/supabase.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1768391416&Signature=Jh0zpqL16geUXtZaL0D2qQWxBAw=)
+
+#### 步骤 2：获取数据库连接信息
+
+1. 创建项目后，进入项目主页
+2. 点击左侧菜单的 "Settings" -> "Database"
+3. 向下滚动找到 "Connection string" 部分
+4. 选择 "URI" 标签页
+5. 点击 "Copy" 按钮复制连接字符串
+
+![获取数据库连接](https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/68ca25c8-d984-4fbc-bbeb-0db89c5ebd5a/connect.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1768391416&Signature=IhFsUxPoml92v08XITKau1eA8DM=)
+
+#### 步骤 3：修改连接字符串中的密码
+
+复制的连接字符串格式如下：
+
+```
+postgresql://postgres.mcfbrfevkbfgnuotgfsw:[YOUR-PASSWORD]@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres
+```
+
+**重要**: 将 `[YOUR-PASSWORD]` 替换为你创建项目时设置的数据库密码。
+
+例如，如果你的密码是 `mySecretPassword123`，修改后应该是：
+
+```
+postgresql://postgres.mcfbrfevkbfgnuotgfsw:mySecretPassword123@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres
+```
+
+#### 步骤 4：将连接信息提供给 Claude
+
+在 Claude Code 中，当技能询问 Supabase 数据库信息时，你可以：
+
+**方式 1**: 直接粘贴完整的连接字符串
+
+```
+postgresql://postgres.mcfbrfevkbfgnuotgfsw:mySecretPassword123@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres
+```
+
+**方式 2**: 分别提供项目引用和密码
+
+```
+项目引用: mcfbrfevkbfgnuotgfsw
+数据库密码: mySecretPassword123
+```
+
+技能会自动将其配置为正确的环境变量格式。
+
 ### 交互流程
 
 技能启动后，会引导你完成以下步骤：
